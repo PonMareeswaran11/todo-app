@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* ============================================
+   GLOBAL CSS VARIABLES — Light & Dark Mode
+   ============================================
+   These variables define every color used in
+   the app. Tailwind classes will reference
+   these via arbitrary value syntax like
+   bg-[var(--color-bg)] when needed.
+   The [data-theme="dark"] block overrides
+   them when dark mode is active.
+============================================ */
+
+:root,
+[data-theme="light"] {
+  --color-bg: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-border: #e2e1dc;
+  --color-text: #28251d;
+  --color-text-muted: #7a7974;
+  --color-primary: #01696f;
+  --color-primary-hover: #0c4e54;
+  --color-danger: #a12c7b;
+  --color-danger-hover: #7d1e5e;
+  --color-complete: #437a22;
+  --color-complete-bg: #d4dfcc;
+  --color-filter-active: #01696f;
+  --color-filter-text: #7a7974;
+  --transition-theme: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+[data-theme="dark"] {
+  --color-bg: #171614;
+  --color-surface: #1c1b19;
+  --color-border: #393836;
+  --color-text: #cdccca;
+  --color-text-muted: #797876;
+  --color-primary: #4f98a3;
+  --color-primary-hover: #227f8b;
+  --color-danger: #d163a7;
+  --color-danger-hover: #b9478f;
+  --color-complete: #6daa45;
+  --color-complete-bg: #3a4435;
+  --color-filter-active: #4f98a3;
+  --color-filter-text: #797876;
+  --transition-theme: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+/* ============================================
+   BASE RESET & GLOBAL STYLES
+============================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition: var(--transition-theme);
+}
+
+/* ============================================
+   FOCUS RING — Accessibility
+   Ensures keyboard users can always see
+   which element is focused
+============================================ */
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ============================================
+   SCROLLBAR STYLING — subtle, themed
+============================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* ============================================
+   CHECKBOX — custom styled to match theme
+============================================ */
+
+input[type="checkbox"] {
+  accent-color: var(--color-primary);
+  width: 1.1rem;
+  height: 1.1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   UTILITY — smooth transition on all
+   interactive elements
+============================================ */
+
+button,
+input,
+a {
+  transition: var(--transition-theme);
+}
